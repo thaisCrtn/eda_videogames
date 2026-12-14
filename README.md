@@ -1,135 +1,129 @@
 # Video Game Sales Analysis
 
+![Python](https://img.shields.io/badge/Python-EDA-blue)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-purple)
+![Statistics](https://img.shields.io/badge/Statistics-Hypothesis%20Testing-orange)
+![Status](https://img.shields.io/badge/Status-Completed-success)
+
 ## Project Overview
 
-This project explores historical video game sales data for Ice, an online store that sells games worldwide. The goal is to identify patterns associated with commercial success and use those insights to support advertising and platform-selection decisions for a campaign planned for 2017.
+This project explores historical video game sales data for Ice, an online store that sells games worldwide. The objective is to identify patterns associated with commercial success and use the findings to support platform-selection and advertising decisions for a campaign planned for 2017.
 
-The analysis considers game releases, platform life cycles, regional sales, genres, critic and user scores, and ESRB ratings. The dataset includes historical records through 2016, with the most recent period used to assess market trends.
+The analysis considers game releases, platform life cycles, regional sales, genres, critic and user scores, and ESRB ratings. The dataset contains historical records through 2016, with a focus on the **2013–2016** period for the campaign-planning scenario.
 
-## Business Objectives
+## Business Problem
 
-- Identify platforms with the strongest sales performance and understand how platform popularity changes over time.
-- Determine which platforms and genres may offer the greatest commercial potential.
-- Explore the relationship between reviews and game sales.
-- Compare gaming preferences across North America, Europe, and Japan.
-- Test whether average user ratings differ between selected platforms and genres.
+The business needs to understand which platforms and genres show stronger sales performance, how consumer preferences differ by region, and whether review scores are associated with sales.
+
+The analysis uses historical data to identify market patterns that could inform commercial planning. The results describe the available dataset and do not guarantee future sales performance.
+
+## Key Business Questions
+
+- How have video game sales and platform popularity changed over time?
+- Which platforms were commercially relevant in the 2013–2016 period?
+- Which genres show stronger sales performance?
+- Are critic and user scores associated with game sales?
+- Do sales and genre preferences differ across North America, Europe, and Japan?
+- Are average user ratings statistically different between selected platform and genre groups?
+
+## Tools & Technologies
+
+- **Programming:** Python
+- **Data manipulation:** Pandas
+- **Visualization:** Matplotlib, Seaborn
+- **Statistical analysis:** SciPy
+- **Environment:** Jupyter Notebook
 
 ## Dataset
 
-The notebook reads the dataset from `../data/games.csv`.
+The project uses data/games.csv, which is included in the repository. The dataset contains historical video game information, including:
 
-The main fields include:
-
-| Column | Description |
+| Field | Description |
 |---|---|
-| `name` | Video game title |
-| `platform` | Platform the game was released on |
-| `year_of_release` | Release year |
-| `genre` | Game genre |
-| `na_sales` | Sales in North America |
-| `eu_sales` | Sales in Europe |
-| `jp_sales` | Sales in Japan |
-| `other_sales` | Sales in other regions |
-| `critic_score` | Critics' score |
-| `user_score` | Users' score |
-| `rating` | ESRB age rating |
+| name | Video game title |
+| platform | Platform the game was released on |
+| year_of_release | Release year |
+| genre | Game genre |
+| na_sales | Sales in North America |
+| eu_sales | Sales in Europe |
+| jp_sales | Sales in Japan |
+| other_sales | Sales in other regions |
+| critic_score | Critics' score |
+| user_score | Users' score |
+| rating | ESRB age rating |
 
-Sales values are represented in millions, as described in the source dataset.
+Sales figures are expressed in millions, as represented in the source dataset. The notebook also calculates total sales across the available regions.
 
-## Tools and Technologies
+## Methodology
 
-- **Python**
-- **Pandas** — data cleaning, transformation, and aggregation
-- **Matplotlib** — data visualization
-- **Seaborn** — statistical visualization
-- **SciPy** — statistical hypothesis testing
-- **Jupyter Notebook** — analysis and documentation
+1. **Data preparation**
+   - Standardise column names.
+   - Convert release year and user scores to appropriate numeric types.
+   - Treat TBD values in user scores as missing.
+   - Review missing values and use an Undefined category for missing ESRB ratings in the analysis.
+   - Calculate total sales across regions for each game.
 
-## Project Workflow
+2. **Exploratory data analysis**
+   - Examine game releases over time.
+   - Compare platform sales and platform life cycles.
+   - Focus on the 2013–2016 period for the 2017 campaign scenario.
+   - Compare platform sales distributions using box plots.
+   - Explore relationships between critic/user scores and sales.
+   - Examine sales distributions by genre.
 
-### 1. Data Preparation
+3. **Regional user profiles**
+   - Compare platform, genre, and ESRB rating patterns across North America, Europe, and Japan.
 
-- Standardized column names to lowercase.
-- Converted release years and user scores to numeric data types.
-- Treated values such as `TBD` in user scores as missing values so they would not interfere with numerical analysis.
-- Reviewed missing values.
-- Replaced missing ESRB ratings with an `Undefined` category for analysis.
-- Calculated total sales across all regions for each game.
+4. **Statistical hypothesis testing**
+   - Use two-sample Welch's t-tests with a significance level of 0.05.
+   - Compare average Xbox One and PC user ratings.
+   - Compare average Action and Sports user ratings.
 
-### 2. Exploratory Data Analysis
-
-- Examined the number of games released over time.
-- Compared sales across platforms and reviewed platform life cycles.
-- Focused on the 2013–2016 period to better reflect the market relevant to the planned 2017 campaign.
-- Compared platform sales distributions using box plots.
-- Investigated relationships between critic/user scores and sales.
-- Compared sales for the same games across different platforms.
-- Evaluated sales distributions by genre.
-
-### 3. Regional User Profiles
-
-Compared the main platforms, genres, and ESRB rating categories in North America, Europe, and Japan to identify differences in regional preferences.
-
-### 4. Hypothesis Testing
-
-Two-sample Welch's t-tests were used with a significance level of `0.05`:
-
-1. **Xbox One vs. PC user ratings** — tested whether the average user ratings were different.
-2. **Action vs. Sports user ratings** — tested whether the average user ratings were different.
-
-Welch's t-test was selected because the groups could have different sample sizes and variances.
+Welch's t-test was selected because the groups may have different sample sizes and variances.
 
 ## Key Findings
 
-- **Platform life cycles are limited:** several older platforms, including the PS2, Wii, DS, Xbox 360, and PS3, experienced substantial declines in sales by 2016.
-- **Recent data is more relevant:** the analysis focused on 2013–2016 to assess platforms and trends relevant to a 2017 campaign.
-- **Potential platforms:** PS4, Xbox One, and Nintendo 3DS were identified in the notebook as platforms worth considering for investment.
-- **Genre performance varies:** Shooter and Sports games showed stronger typical sales performance in the analysis, while Action games had a wide spread of outcomes, including high-selling outliers.
-- **Regional preferences differ:** North America and Europe showed similar preferences for Action and Shooter games, while Role-Playing games and handheld consoles were particularly prominent in Japan.
-- **Platform ratings:** the test did not find sufficient evidence of a difference between average user ratings for Xbox One and PC games (`p` approximately `0.15`).
+- **Platform life cycles:** several older platforms, including PS2, Wii, DS, Xbox 360, and PS3, experienced substantial sales declines by 2016.
+- **Relevant period:** focusing on 2013–2016 provides a more relevant view for the campaign-planning scenario than using the full historical period without adjustment.
+- **Potential platforms:** PS4, Xbox One, and Nintendo 3DS were identified in the analysis as platforms worth considering.
+- **Genre performance:** Shooter and Sports games showed stronger typical sales performance in the analysis. Action games had a wide spread of outcomes, including high-selling outliers.
+- **Regional preferences:** North America and Europe showed similar preferences for Action and Shooter games, while Role-Playing games and handheld consoles were particularly prominent in Japan.
+- **Platform ratings:** the test did not find sufficient evidence of a difference between average user ratings for Xbox One and PC games (p approximately 0.15).
 - **Genre ratings:** the test found a statistically significant difference between average user ratings for Action and Sports games.
 
-These findings describe the dataset and analysis in this notebook; they should not be interpreted as guarantees of future sales.
+These results describe the historical dataset and the tests performed in the notebook. They should not be interpreted as guarantees of future sales or as evidence that review scores cause commercial success.
+
+## Business Implications
+
+- Use recent platform sales patterns, rather than historical lifetime totals alone, when assessing platform opportunities.
+- Consider regional preferences when planning product positioning and advertising.
+- Treat genre-level sales distributions carefully; averages can hide substantial variation between individual games.
+- Use review scores as one analytical input, not as a standalone predictor of sales.
 
 ## Repository Structure
 
-A suggested structure for publishing the project is:
+- data/games.csv — source dataset used in the analysis
+- notebooks/EDA.ipynb — exploratory data analysis and statistical tests
+- .gitignore
+- README.md
 
-```text
-video-game-sales-analysis/
-├── data/
-│   └── games.csv
-├── notebooks/
-│   └── EDA.ipynb
-└── README.md
-```
+## How to Run
 
-Update the filenames above to match the actual structure of your repository. If the dataset is not included in the public repository, document where it came from and how to obtain it.
+1. Clone the repository.
+2. Install pandas, matplotlib, seaborn, scipy, and jupyter.
+3. Open notebooks/EDA.ipynb in Jupyter Notebook or JupyterLab.
+4. Run the notebook cells from top to bottom. The notebook reads the dataset from ../data/games.csv relative to the notebook location.
 
-## How to Run the Project
+## Limitations
 
-1. Clone or download the repository.
-2. Install the required libraries:
+- The dataset is historical and ends in 2016; the analysis is framed around a campaign planned for 2017.
+- The dataset's 2016 figures may be incomplete, as noted in the notebook.
+- Missing and non-numeric review values require careful handling.
+- Regional comparisons reflect the available dataset and categories.
+- Statistical differences in average ratings do not establish differences in commercial performance or causality.
 
-   ```bash
-   pip install pandas matplotlib seaborn scipy jupyter
-   ```
+## Author
 
-3. Make sure `games.csv` is available in the `data/` directory, or update the file path in the notebook.
-4. Open the notebook in Jupyter Notebook or JupyterLab.
-5. Run the cells from top to bottom.
+**Thais Cristina da Costa**
 
-## Skills Demonstrated
-
-- Data cleaning and preparation
-- Handling missing and non-numeric values
-- Exploratory data analysis (EDA)
-- Grouping and aggregation with Pandas
-- Data visualization
-- Regional and segment analysis
-- Statistical hypothesis testing
-- Translating analysis into business recommendations
-
-## Conclusion
-
-This project demonstrates how historical sales data, exploratory analysis, visualization, and statistical testing can support commercial decisions. The results highlight the importance of recent platform trends, genre performance, and regional preferences when planning marketing campaigns for video games.
+[LinkedIn](https://www.linkedin.com/in/th%C3%A1is-cristina-6a3a4b212/) · [GitHub](https://github.com/thaisCrtn)
